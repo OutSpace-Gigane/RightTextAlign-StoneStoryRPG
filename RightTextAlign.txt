@@ -1,0 +1,47 @@
+/* RightTextAlignment-v1
+  there's two usage of this code
+  RightAlignstr if your input var is a string
+  RightAlignint if your input var is an integer
+  if you didn't like this you can edit the code
+  with the properties you want.
+*/
+var lenSTR
+var lenINTSTR
+var lenVAR
+var lenINTVAR
+var numstr
+var numstrlen
+func RightAlignstr(x,y,string,printvar,color)
+  lenSTR = string.Size(string)
+  lenVAR = string.Size(printvar)
+  x = screen.w - x - lenSTR - lenVAR - 1
+  >`@x@,@y@,@color@,@string@@printvar@
+
+func RightAlignint(x,y,string,printint,color)
+  lenINTSTR = string.Size(string)
+  lenINTVAR = math.BigNumber(printint)
+  storage.Set(＂lenint＂, lenINTVAR.ToString())
+  numstr = storage.Get(＂lenint＂)
+  numstrlen = string.Size(numstr)
+  x = screen.w - x - lenINTSTR - numstrlen - 1
+  >`@x@,@y@,@color@,@string@@printint@
+
+// Examples
+RightAlignstr(0,18,＂Foe: ＂,foe.name,#D1D1D1)
+RightAlignint(10,19,＂S: ＂,foe.state,#878787)
+RightAlignint(0,19,＂T: ＂,foe.time,#878787)
+RightAlignint(0,20,＂Distance: ＂,
+^foe.distance,#D1D1D1)
+RightAlignint(10,21,＂HP: ＂,foe.hp,#D1D1D1)
+RightAlignint(0,21,＂A: ＂,foe.armor,#878787)
+?foe.debuffs.count > 0
+  RightAlignstr(0,22,＂DB: ＂,foe.debuffs.string
+  ^,#D1D1D1)
+:
+  RightAlignstr(0,22,＂NO DEBUFFS＂,＂＂,#878787)
+
+?foe.buffs.count > 0
+  RightAlignstr(0,23,＂B: ＂,foe.buffs.string
+  ^,#D1D1D1)
+:
+  RightAlignstr(0,23,＂NO BUFFS＂,＂＂,#878787)
